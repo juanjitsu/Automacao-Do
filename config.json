@@ -1,0 +1,69 @@
+{
+  "nome_da_pagina": "Do Nada",
+  "arroba": "@donada_1",
+  "idioma": "português do Brasil",
+  "tema": "fatos, curiosidades e histórias atemporais: coisas que continuam verdade daqui a um ano",
+  "hashtags_reserva": "#curiosidades #fatos #vocesabia #historia #conhecimento",
+  "perfis_fonte": [],
+  "reels_por_perfil": 8,
+  "revisar_antes_de_postar": false,
+  "titulo_na_tela": false,
+  "duracao_maxima_seg": 90,
+  "videos_por_rodada": 3,
+  "estoque_maximo_na_fila": 30,
+  "posts_por_dia": 4,
+  "intervalo_minimo_min": 150,
+  "hora_inicio_utc": 14,
+  "hora_fim_utc": 4,
+  "buscas_automaticas": {
+    "nasa": [],
+    "pexels": []
+  },
+  "legenda_bilingue": true,
+  "comentario_fixo": true,
+  "logo_largura": 230,
+  "logo_sombra": true,
+  "regras_extras": "Esta página é de fatos atemporais. Marque publicar=false também para: política, eleições, políticos, guerra, religião em tom polêmico, notícia com data ou que fica velha, teoria da conspiração, saúde com promessa de cura e qualquer afirmação que pareça falsa ou exagerada. Se a fonte trouxer um dado duvidoso, não repita o dado.",
+  "comentarios": {
+    "aberturas": [
+      [
+        "Sabia dessa?",
+        "Did you know?"
+      ],
+      [
+        "Curtiu?",
+        "Enjoyed it?"
+      ],
+      [
+        "Não sabia? Agora sabe 😄",
+        "Didn't know? Now you do 😄"
+      ]
+    ],
+    "convites": [
+      [
+        "Manda pra aquele amigo que ama curiosidade e segue o {a} 🧠",
+        "Send it to a friend who loves fun facts and follow {a} 🧠"
+      ],
+      [
+        "Compartilha com quem precisa saber disso e segue o {a} ⚡",
+        "Share it with someone who needs to know this and follow {a} ⚡"
+      ],
+      [
+        "Segue o {a} pra aprender algo novo todo dia 💡",
+        "Follow {a} to learn something new every day 💡"
+      ],
+      [
+        "Marca alguém que não sabia disso 👇",
+        "Tag someone who didn't know this 👇"
+      ],
+      [
+        "Comenta aí: você já sabia? E segue o {a} 🤔",
+        "Comment below: did you already know? And follow {a} 🤔"
+      ],
+      [
+        "Compartilha esse e segue o {a} 🚀",
+        "Share this and follow {a} 🚀"
+      ]
+    ]
+  }
+}
