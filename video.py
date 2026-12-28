@@ -49,7 +49,7 @@ def quebrar(texto, fonte, largura):
     return linhas + [atual] if atual else linhas
 
 
-def camada(titulo, arroba, destino, largura=170, sombra=False):
+def camada(titulo, arroba, destino, largura=170, sombra=False, base=1400):
     im = Image.new("RGBA", (L, A))
     d = ImageDraw.Draw(im)
     if titulo:
@@ -67,7 +67,7 @@ def camada(titulo, arroba, destino, largura=170, sombra=False):
         logo = Image.open(LOGO).convert("RGBA")
         logo = logo.resize((largura, max(1, round(largura * logo.height / logo.width))))
         logo.putalpha(logo.getchannel("A").point(lambda a: a * 6 // 10))
-        pos = (50, 1400 - logo.height)
+        pos = (50, base - logo.height)
         if sombra:  # ajuda logo branca em vídeo claro
             from PIL import ImageFilter
             s_ = Image.new("RGBA", logo.size, (0, 0, 0, 0))
@@ -76,19 +76,19 @@ def camada(titulo, arroba, destino, largura=170, sombra=False):
             im.alpha_composite(s_, (pos[0] + 3, pos[1] + 3))
         im.alpha_composite(logo, pos)
     else:
-        d.text((50, 1400), arroba, font=ImageFont.truetype(FONTE, 36), fill=(255, 255, 255, 165),
+        d.text((50, base), arroba, font=ImageFont.truetype(FONTE, 36), fill=(255, 255, 255, 165),
                stroke_width=2, stroke_fill=(0, 0, 0, 120), anchor="ls")
     im.save(destino)
 
 
-def preparar(origem, destino, titulo, arroba, maximo, pasta, outro=None, largura=170, sombra=False):
+def preparar(origem, destino, titulo, arroba, maximo, pasta, outro=None, largura=170, sombra=False, base=1400):
     outro = OUTRO if outro is None else outro
     dur, tem_audio = sondar(origem)
     if dur < 3:
         raise RuntimeError(f"vídeo curto demais ({dur:.1f}s)")
     final = min(dur, maximo)
     png = pathlib.Path(pasta) / "camada.png"
-    camada(titulo, arroba, png, largura, sombra)
+    camada(titulo, arroba, png, largura, sombra, base)
     entradas = ["-i", str(origem), "-i", str(png)]
     som = "[0:a:0]"
     if not tem_audio:

@@ -77,5 +77,6 @@
       ]
     ]
   },
-  "filtro": "minimo"
+  "filtro": "minimo",
+  "logo_base_y": 660
 }

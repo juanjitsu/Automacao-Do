@@ -65,7 +65,8 @@ def main(drive=None, cfg=None, gerar=legenda.gerar):
                 titulo, texto = gerar(item, video.quadros(t / "original.mp4", t), cfg)
                 video.preparar(t / "original.mp4", t / "pronto.mp4", titulo if cfg["titulo_na_tela"] else "",
                                cfg["arroba"], cfg["duracao_maxima_seg"], t,
-                               largura=cfg.get("logo_largura", 170), sombra=cfg.get("logo_sombra", False))
+                               largura=cfg.get("logo_largura", 170), sombra=cfg.get("logo_sombra", False),
+                               base=cfg.get("logo_base_y", 1400))
                 drive.enviar(t / "pronto.mp4", destino, f"{agora():%Y%m%d-%H%M%S}_{prontos + 1}.mp4", texto,
                              {"estado": "pronto", "outro": "1" if video.OUTRO.exists() else "0"})
                 situacao, prontos = "pronto", prontos + 1
