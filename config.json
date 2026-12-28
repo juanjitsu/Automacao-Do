@@ -34,7 +34,7 @@
   "legenda_bilingue": true,
   "comentario_fixo": true,
   "logo_largura": 230,
-  "logo_sombra": true,
+  "logo_sombra": false,
   "comentarios": {
     "aberturas": [
       [
