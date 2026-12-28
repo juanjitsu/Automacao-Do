@@ -2,7 +2,7 @@
   "nome_da_pagina": "Do Nada",
   "arroba": "@donada_1",
   "idioma": "português do Brasil",
-  "tema": "fatos, curiosidades e histórias atemporais: coisas que continuam verdade daqui a um ano",
+  "tema": "curiosidades, humor e vídeos virais",
   "hashtags_reserva": "#curiosidades #fatos #vocesabia #historia #conhecimento",
   "perfis_fonte": [
     "fatosdesconhecidos",
@@ -35,7 +35,6 @@
   "comentario_fixo": true,
   "logo_largura": 230,
   "logo_sombra": true,
-  "regras_extras": "Esta página é de fatos atemporais. Marque publicar=false também para: política, eleições, políticos, guerra, religião em tom polêmico, notícia com data ou que fica velha, teoria da conspiração, saúde com promessa de cura e qualquer afirmação que pareça falsa ou exagerada. Se a fonte trouxer um dado duvidoso, não repita o dado.",
   "comentarios": {
     "aberturas": [
       [
@@ -77,5 +76,6 @@
         "Share this and follow {a} 🚀"
       ]
     ]
-  }
+  },
+  "filtro": "minimo"
 }

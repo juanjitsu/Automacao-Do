@@ -135,3 +135,11 @@ def test_anexar_outro(tmp_path):
     video.anexar_outro(clipe(tmp_path / "a.mp4", "1080x1920", s=3), tmp_path / "b.mp4", clipe(tmp_path / "o.mp4", "720x1280", s=2, audio=False))
     dur, som = video.sondar(tmp_path / "b.mp4")
     assert som and 4.8 < dur < 5.3
+
+
+def test_filtro_minimo_da_segunda_chance(tmp_path):
+    d = Falso(); f = clipe(tmp_path / "e.mp4")
+    d.h = {"drive:" + f: {"situacao": "barrado: meme"}}
+    d.p["entrada"].append(dict(id=f, name="e.mp4"))
+    abastecer.main(d, dict(CFG, filtro="minimo", revisar_antes_de_postar=False), lambda *a: ("T", "L"))
+    assert len(d.p["fila"]) == 1

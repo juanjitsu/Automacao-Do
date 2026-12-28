@@ -52,7 +52,9 @@ def main(drive=None, cfg=None, gerar=legenda.gerar):
     for item in candidatos:
         if prontos >= limite or tentativas >= limite * 3:
             break
-        if item["chave"] in hist:
+        anterior = (hist.get(item["chave"]) or {}).get("situacao", "")
+        # Com o filtro mínimo, o que o filtro antigo barrou ganha uma segunda chance.
+        if item["chave"] in hist and not (cfg.get("filtro") == "minimo" and anterior.startswith("barrado:")):
             continue
         tentativas += 1
         print(f"- {item['nome'][:80]}")
@@ -68,7 +70,7 @@ def main(drive=None, cfg=None, gerar=legenda.gerar):
                              {"estado": "pronto", "outro": "1" if video.OUTRO.exists() else "0"})
                 situacao, prontos = "pronto", prontos + 1
             except Exception as e:
-                situacao = f"{'barrado' if isinstance(e, legenda.Barrado) else 'erro'}: {str(e)[:250]}"
+                situacao = f"{('bloqueado' if cfg.get('filtro') == 'minimo' else 'barrado') if isinstance(e, legenda.Barrado) else 'erro'}: {str(e)[:250]}"
         print(f"  {situacao}")
         hist[item["chave"]] = {"quando": agora().isoformat(), "situacao": situacao}
         drive.salvar_historico(hist)

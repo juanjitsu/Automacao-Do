@@ -36,9 +36,12 @@ def gerar(item, imagens, cfg):
             "números, nomes, lugares nem datas; sem informação, descreva a cena com curiosidade. Não "
             "identifique pessoas pelo rosto. Linguagem simples, de gente. Responda só um JSON com: "
             "titulo (até 70 caracteres, sem emoji, vai escrito no vídeo), legenda (2 a 4 frases, sem "
-            "hashtags), " + ("legenda_en (a mesma legenda em inglês natural, sem hashtags), " if cfg.get("legenda_bilingue") else "") + "hashtags (5, numa string), publicar (false se tiver violência explícita, nudez, "
-            "criança em situação delicada, acidente com vítima ou acusação contra alguém) e motivo. "
-            + (cfg.get("regras_extras") or "")),
+            "hashtags), " + ("legenda_en (a mesma legenda em inglês natural, sem hashtags), " if cfg.get("legenda_bilingue") else "") + "hashtags (5, numa string), publicar (" + (
+            "false só se o vídeo quebrar as regras do Instagram: nudez ou conteúdo sexual, sangue ou violência explícita, "
+            "ou criança exposta de forma inadequada; humor, meme, anúncio e qualquer outro assunto podem ser publicados"
+            if cfg.get("filtro") == "minimo" else
+            "false se tiver violência explícita, nudez, criança em situação delicada, acidente com vítima ou acusação contra alguém"
+            ) + ") e motivo. " + (cfg.get("regras_extras") or "")),
         messages=[{"role": "user", "content": conteudo}])
     bruto = "".join(getattr(b, "text", "") for b in r.content)
     m = re.search(r"\{.*\}", bruto, re.S)
